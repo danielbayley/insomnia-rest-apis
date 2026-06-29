@@ -1,0 +1,160 @@
+type: collection.insomnia.rest/5.0
+schema_version: "5.1"
+name: OpenWeather
+meta:
+  id: wrk_29060c2473c94aa9a3fe787a6dbd6504
+  created: 1721963407460
+  modified: 1721963407460
+  description: ""
+collection:
+  - name: OpenWeather
+    meta:
+      id: fld_08461b2bbe29489d8313865caced665a
+      created: 1721963839855
+      modified: 1721967508326
+      sortKey: -1721963839855
+      description: ""
+    children:
+      - url: https://api.openweathermap.org/data/2.5/weather
+        name: Current
+        meta:
+          id: req_81cfde03838e4b72a4f35823b2834977
+          created: 1721963554749
+          modified: 1721968966585
+          isPrivate: false
+          description: ""
+          sortKey: -1721963919778
+        method: GET
+        parameters:
+          - name: units
+            value: metric
+            description: ""
+            disabled: false
+        headers:
+          - name: User-Agent
+            value: insomnia/9.3.2
+        scripts:
+          preRequest: |
+            const lat = insomnia.collectionVariables.get("latitude")
+            const lon = insomnia.collectionVariables.get("longitude")
+
+            insomnia.request.url.addQueryParams(`lat=${lat}`)
+            insomnia.request.url.addQueryParams(`lon=${lon}`)
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://api.openweathermap.org/geo/1.0/direct
+        name: Geocoding
+        meta:
+          id: req_691009f58b6a4f929b6f765bc55dab8d
+          created: 1721963747363
+          modified: 1721967578461
+          isPrivate: false
+          description: ""
+          sortKey: -1721963919878
+        method: GET
+        parameters:
+          - name: q
+            value: London,GB
+            disabled: false
+          - name: limit
+            value: "1"
+            disabled: false
+        headers:
+          - name: User-Agent
+            value: insomnia/9.3.2
+        scripts:
+          afterResponse: |-
+            const [{ lat, lon }] = insomnia.response.json()
+
+            insomnia.collectionVariables.set("latitude",  lat)
+            insomnia.collectionVariables.set("longitude", lon)
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: https://pro.openweathermap.org/data/2.5/forecast/hourly
+        name: Forecast hourly 4 days
+        meta:
+          id: req_bd397ca09b834899a0656760ca757b46
+          created: 1721964513864
+          modified: 1721965123498
+          isPrivate: false
+          description: ""
+          sortKey: -1721963919678
+        method: GET
+        parameters:
+          - name: lat
+            value: "52.3386071"
+          - name: lon
+            value: "-1.7606536"
+        headers:
+          - name: User-Agent
+            value: insomnia/9.3.2
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: api.openweathermap.org/data/2.5/forecast/daily
+        name: Forecast daily 16 days
+        meta:
+          id: req_8847cedee5e34f7ea2652592550d3835
+          created: 1721964835437
+          modified: 1721965213203
+          isPrivate: false
+          description: ""
+          sortKey: -1721963919578
+        method: GET
+        parameters:
+          - name: lat
+            value: "52.3386071"
+          - name: lon
+            value: "-1.7606536"
+          - name: cnt
+            value: "16"
+        headers:
+          - name: User-Agent
+            value: insomnia/9.3.2
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+    authentication:
+      type: apikey
+      key: appid
+      value: da80eead349465fbf3d6bb7d3200ffd4
+      disabled: false
+      addTo: queryParams
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_d060dc65e28c61f165ba68dd5fc65b4e32d1ac37
+    created: 1721963407465
+    modified: 1721968972821
+environments:
+  name: Base Environment
+  meta:
+    id: env_d060dc65e28c61f165ba68dd5fc65b4e32d1ac37
+    created: 1721963407463
+    modified: 1721968972829
+    isPrivate: false
+  data:
+    latitude: 51.5073219
+    longitude: -0.1276474

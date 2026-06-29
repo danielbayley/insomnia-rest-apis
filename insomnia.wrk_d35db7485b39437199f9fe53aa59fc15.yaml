@@ -1,0 +1,72 @@
+type: collection.insomnia.rest/5.0
+schema_version: "5.1"
+name: The Color API
+meta:
+  id: wrk_d35db7485b39437199f9fe53aa59fc15
+  created: 1710158619495
+  modified: 1710158619495
+  description: ""
+collection:
+  - url: https://www.thecolorapi.com/id
+    name: id
+    meta:
+      id: req_f741fa1f5b6547269b8762d24e833994
+      created: 1710158646669
+      modified: 1710164397504
+      isPrivate: false
+      description: https://thecolorapi.com/docs
+      sortKey: -1710158646669
+    method: GET
+    parameters:
+      - name: hex
+        value: F55
+        description: ""
+    headers:
+      - name: User-Agent
+        value: insomnia/8.6.1
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: https://www.thecolorapi.com/scheme
+    name: scheme
+    meta:
+      id: req_ce0d74a72f7048e8aa1fbfd0af434a4c
+      created: 1710159206557
+      modified: 1710164466329
+      isPrivate: false
+      description: https://thecolorapi.com/docs#schemes
+      sortKey: -1710158646619
+    method: GET
+    parameters:
+      - name: hex
+        value: F55
+        description: ""
+    headers:
+      - name: User-Agent
+        value: insomnia/8.6.1
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_39a800e40803508c218a0bcfebf221aadcf8772f
+    created: 1710158619499
+    modified: 1710158619499
+environments:
+  name: Base Environment
+  meta:
+    id: env_39a800e40803508c218a0bcfebf221aadcf8772f
+    created: 1710158619498
+    modified: 1710158619498
+    isPrivate: false

@@ -1,0 +1,74 @@
+type: collection.insomnia.rest/5.0
+schema_version: "5.1"
+name: Vimeo
+meta:
+  id: wrk_ec4d7fcba73f431fb6e17e67a928f068
+  created: 1736940410842
+  modified: 1736940410842
+  description: ""
+collection:
+  - name: API
+    meta:
+      id: fld_5dda3d89f9a84006a01a46b11f35232c
+      created: 1736955179438
+      modified: 1736956964405
+      sortKey: -1736955179638
+      description: ""
+    children:
+      - url: https://api.vimeo.com/videos/{id}/privacy/domains
+        name: Allowlist
+        meta:
+          id: req_085385f8acd640218a637d7277399d22
+          created: 1736940533329
+          modified: 1736958847244
+          isPrivate: false
+          description: |
+            https://developer.vimeo.com/api/reference/videos#add_video_privacy_domain
+
+            https://developer.vimeo.com/api/reference/videos#get_video_privacy_domains
+          sortKey: -1736955232584
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/10.0.0
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+    authentication:
+      type: bearer
+      token: 5d61045b74240fe95acbc2bb01b977fd
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_5b2f048a28716010da2117818ad5d34ba81f3d20
+    created: 1736940410869
+    modified: 1736957244131
+  cookies:
+    - id: 6c296efb-70d7-431e-a597-dfffbc4ce45b
+      key: __cf_bm
+      value: 198Z43YD_ooL8LMgzndXLEFOEr.kbZoCKb6SRycKuMg-1736957244-1.0.1.1-0myJAtz3dgA7Z.ByvCAYAnvPdqywJ2GhUEVxg4ECz6gWFyH8imEpdDgYb2CaODiI
+      domain: vimeo.com
+      path: /
+      secure: true
+      httpOnly: true
+      hostOnly: false
+    - id: beedd8ed-3f5d-433e-a3f4-e75f32dfd763
+      key: _cfuvid
+      value: 4GK5kd9asJwfxLrs0LkFp_qVziOvcwhPQNQQZXSK8Xs-1736957244434-0.0.1.1-604800000
+      domain: vimeo.com
+      path: /
+      secure: true
+      httpOnly: true
+      hostOnly: false
+environments:
+  name: Base Environment
+  meta:
+    id: env_5b2f048a28716010da2117818ad5d34ba81f3d20
+    created: 1736940410864
+    modified: 1736940410864
+    isPrivate: false

@@ -1,0 +1,165 @@
+type: collection.insomnia.rest/5.0
+schema_version: "5.1"
+name: GitHub
+meta:
+  id: wrk_2b521cc47e2147d98ec168d730b29e5f
+  created: 1710164670925
+  modified: 1710164670925
+  description: ""
+collection:
+  - url: https://api.github.com/repos/danielbayley/homebrew-sandbox/issues
+    name: issues
+    meta:
+      id: req_e411534a79e54f829d09150a4bef25be
+      created: 1710164682755
+      modified: 1710168324427
+      isPrivate: false
+      description: |-
+        ~~~ sh
+        gh api repos/{owner}/{repo}/issues
+        ~~~
+
+        ~~~ zsh
+        gh search issues --owner $GITHUB_USER --repo $PWD:t #query
+        ~~~
+      sortKey: -1710164682756
+    method: GET
+    headers:
+      - name: User-Agent
+        value: insomnia/8.6.1
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: https://api.github.com/users/danielbayley/repos
+    name: repos
+    meta:
+      id: req_09651c3f95e14dccabfa98437dee283a
+      created: 1710164951421
+      modified: 1710167686533
+      isPrivate: false
+      description: |-
+        ~~~ sh
+        gh api users/{owner}/repos
+        ~~~
+      sortKey: -1710164951421
+    method: GET
+    headers:
+      - name: User-Agent
+        value: insomnia/8.6.1
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: https://api.github.com/repos/danielbayley/homebrew-sandbox
+    name: repo
+    meta:
+      id: req_19f18039e12b4baf9759f3b1f65283ec
+      created: 1710164985382
+      modified: 1710167896354
+      isPrivate: false
+      description: |-
+        ~~~ sh
+        gh api repos/{owner}/{repo}
+        ~~~
+      sortKey: -1710164817088.5
+    method: GET
+    headers:
+      - name: User-Agent
+        value: insomnia/8.6.1
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: https://api.github.com/users/danielbayley
+    name: user
+    meta:
+      id: req_3c48bc7500e54b51bacc8826da54e36e
+      created: 1710165010850
+      modified: 1710167671486
+      isPrivate: false
+      description: |-
+        ~~~ sh
+        gh api users/{owner}
+        ~~~
+      sortKey: -1710164951521
+    method: GET
+    headers:
+      - name: User-Agent
+        value: insomnia/8.6.1
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: https://api.github.com/markdown
+    name: GitHub Flavoured Markdown
+    meta:
+      id: req_540be3e4a290424082f56b8792511506
+      created: 1727714497572
+      modified: 1727714860284
+      isPrivate: false
+      description: ""
+      sortKey: -1710164682656
+    method: POST
+    headers:
+      - name: User-Agent
+        value: insomnia/10.0.0
+    scripts:
+      preRequest: |
+        const text = `
+        h1
+        ==
+        Lorem ipsum dolor sit amet.
+
+        ~~~ sh
+        # TODO
+        ~~~
+
+        ---
+
+        h2
+        --
+        Lorem ipsum dolor sit amet.
+        `
+
+        insomnia.request.body.update({
+          mode: "raw",
+          raw: JSON.stringify({ text }, null, 2)
+        })
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_a2cb2977f21fe4ed01f31c60ab2c45894d81b43f
+    created: 1710164670929
+    modified: 1762224084452
+environments:
+  name: Base Environment
+  meta:
+    id: env_a2cb2977f21fe4ed01f31c60ab2c45894d81b43f
+    created: 1710164670927
+    modified: 1762224084467
+    isPrivate: false

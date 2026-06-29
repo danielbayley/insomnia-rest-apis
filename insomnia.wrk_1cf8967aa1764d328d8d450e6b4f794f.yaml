@@ -1,0 +1,163 @@
+type: collection.insomnia.rest/5.0
+schema_version: "5.1"
+name: MERN
+meta:
+  id: wrk_1cf8967aa1764d328d8d450e6b4f794f
+  created: 1780241735236
+  modified: 1780241735236
+  description: ""
+collection:
+  - name: mern
+    meta:
+      id: fld_a8015a4fac254b6d9cb4b90624a8b0f0
+      created: 1780241764762
+      modified: 1780259496550
+      sortKey: -1780241764766
+      description: ""
+    children:
+      - url: localhost:3000/api/users
+        name: Create
+        meta:
+          id: req_ccf32c09a0734a628be40d233b1d8fe4
+          created: 1780241769005
+          modified: 1780298051049
+          isPrivate: false
+          description: ""
+          sortKey: -1780241769005
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "user": "Daniel"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/12.6.0
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: localhost:3000/api/users
+        name: List
+        meta:
+          id: req_fd8a8d6879794b88a51454b95423e26f
+          created: 1780258581228
+          modified: 1780258619853
+          isPrivate: false
+          description: ""
+          sortKey: -1780258581228
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/12.6.0
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: localhost:3000/api/users/6a1caf72556c49ac0be062ce
+        name: Find
+        meta:
+          id: req_011d1697189a417b875884186321aa32
+          created: 1780258588755
+          modified: 1780298115405
+          isPrivate: false
+          description: ""
+          sortKey: -1780250175116.5
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/12.6.0
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: localhost:3000/api/users/6a1caf72556c49ac0be062ce
+        name: Delete
+        meta:
+          id: req_12c2e96c24b249708a118d8348d97d67
+          created: 1780259361154
+          modified: 1780298139859
+          isPrivate: false
+          description: ""
+          sortKey: -1780241768905
+        method: DELETE
+        headers:
+          - name: User-Agent
+            value: insomnia/12.6.0
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: localhost:3000/api/users/6a1caf72556c49ac0be062ce
+        name: Update
+        meta:
+          id: req_8675b368ddff496d9b67eb7ecdb3df1c
+          created: 1780262912575
+          modified: 1780298124533
+          isPrivate: false
+          description: ""
+          sortKey: -1780241768980
+        method: PUT
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "user": "Daniel"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/12.6.0
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+    environment:
+      "": ""
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_bae4270336306b3092249f4f5f398e1148d37624
+    created: 1780241735259
+    modified: 1780241735259
+environments:
+  name: Base Environment
+  meta:
+    id: env_bae4270336306b3092249f4f5f398e1148d37624
+    created: 1780241735252
+    modified: 1780241735252
+    isPrivate: false

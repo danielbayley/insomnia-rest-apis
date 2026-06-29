@@ -1,0 +1,108 @@
+type: collection.insomnia.rest/5.0
+schema_version: "5.1"
+name: Dark Visitors
+meta:
+  id: wrk_7cb70fe543fc4ee692c407b1a61b559b
+  created: 1727644281364
+  modified: 1727644281364
+  description: ""
+collection:
+  - url: https://api.darkvisitors.com/robots-txts
+    name: robots.txt
+    meta:
+      id: req_ab69212003b14d45988e380a58dc3c8b
+      created: 1727698045048
+      modified: 1727699239612
+      isPrivate: false
+      description: |
+        https://darkvisitors.com/agents
+      sortKey: -1724805138705
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        {
+          "agent_types": [
+            "AI Assistants",
+            "AI Data Scrapers",
+            "AI Search Crawlers",
+            "Archivers",
+            "Developer Helpers",
+            "Fetchers",
+            "Intelligence Gatherers",
+            "Scrapers",
+            "Search Engine Crawlers",
+            "SEO Crawlers",
+            "Uncategorized",
+            "Undocumented AI Agents"
+          ]
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+      - name: User-Agent
+        value: insomnia/9.3.2
+        disabled: false
+    authentication:
+      type: bearer
+      token: e581eaa1-dc74-4646-9ff4-8d5aa58271a3
+      prefix: Bearer
+    scripts:
+      preRequest: |
+        /* TODO
+        //import { JSDOM } from "jsdom"
+        // https://docs.insomnia.rest/insomnia/introduction-to-plugins#create-a-plugin
+
+        const cors = {
+          mode: "cors",
+          headers: { "Access-Control-Request-Headers": "*" }
+        }
+        const agents = await fetch("https://darkvisitors.com/agents", cors)
+        const html   = await agents.text()
+        const { parseFromString } = new DOMParser()
+        const { documentElement: document } = parseFromString(html, "text/html")
+
+        const nodes = document.querySelectorAll("h2")
+        const agent_types = [...nodes].map(h2 => h2.textContent)
+        const body = JSON.stringify({ agent_types }, null, 2)
+
+        insomnia.request.body.update({
+          mode: "raw",
+          raw: body
+        })
+
+        /* TODO
+        const Authorization = "Bearer" + insomnia.environment.get("token") TODO
+
+        const response = await fetch("https://api.darkvisitors.com/robots-txts", {
+          method: "POST",
+          headers: {
+            Authorization, //: `Bearer ${process.env.ACCESS_TOKEN}`,
+            "Content-Type": "application/json"
+          },
+          body
+        })
+
+        const robots = await response.text()
+        */
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_ad025dbaacdf0c3f835a2294da8ab0ba7b81d29f
+    created: 1727644281416
+    modified: 1727740115190
+environments:
+  name: Base Environment
+  meta:
+    id: env_ad025dbaacdf0c3f835a2294da8ab0ba7b81d29f
+    created: 1727644281391
+    modified: 1727740115253
+    isPrivate: false
